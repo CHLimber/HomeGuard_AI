@@ -1,0 +1,34 @@
+<div class="cara frente{% if recortar %} recorta{% endif %}">
+  <div class="fondo" style="top:-{{ sangrado.arriba }}mm; right:-{{ sangrado.derecha }}mm; bottom:-{{ sangrado.abajo }}mm; left:-{{ sangrado.izquierda }}mm"></div>
+  <div class="contenido">
+    <div class="cabeza" style="height:{{ logo_alto }}mm">
+      <div class="logo">{{ logo }}</div>
+      <div class="descripcion">{{ descripcion }}</div>
+    </div>
+    <div class="persona">
+      <div class="nombre" data-max-mm="40">
+        <span class="linea nombres">{{ p.nombres }}</span>
+        <span class="linea apellidos">{{ p.apellidos }}</span>
+      </div>
+      {% if p.rol %}<div class="rol">{{ p.rol }}</div>{% endif %}
+      <span class="linea institucion" data-max-mm="40">{{ carrera }}</span>
+      <span class="linea institucion" data-max-mm="40">UAGRM · {{ grupo }}</span>
+    </div>
+    <div class="pie">
+      {% if contactos %}
+      <div class="contactos">
+        {% for c in contactos %}<span class="linea" data-max-mm="40">{{ c }}</span>{% endfor %}
+      </div>
+      {% endif %}
+      {% if qr %}
+      <div class="codigo">
+        <div class="qr">{{ qr }}</div>
+        <div class="enlace">
+          <div class="etiqueta">Código del proyecto</div>
+          {% for l in enlace_lineas %}<div>{{ l }}</div>{% endfor %}
+        </div>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>

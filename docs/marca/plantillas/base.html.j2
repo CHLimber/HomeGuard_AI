@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<title>HomeGuard AI</title>
+<style>
+@page { size: {{ pagina_ancho }}mm {{ pagina_alto }}mm; margin: 0 }
+@font-face { font-family: "Bahn"; src: url("{{ fuente_senal }}"); font-weight: 300 700; font-stretch: 75% 100% }
+:root {
+  --esmalte: #dfe4dc; --esmalte-claro: #f3f6f1; --esmalte-2: #cfd6cc;
+  --tinta: #1d2321; --tinta-suave: #56605b; --marco: #2b3330; --rojo: #e5281c; --blanco: #ffffff;
+  --f-senal: "Bahn", "Bahnschrift", sans-serif;
+  --f-texto: "Segoe UI", sans-serif;
+  --f-datos: "Cascadia Mono", monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; print-color-adjust: exact; -webkit-print-color-adjust: exact }
+html { background: {{ fondo_pagina }} }
+body { font-family: var(--f-texto); color: var(--tinta) }
+{% if not png %}
+html, body { width: {{ pagina_ancho }}mm; height: {{ pagina_alto * n_paginas }}mm; overflow: hidden }
+{% endif %}
+.lienzo { position: relative; width: {{ pagina_ancho }}mm; height: {{ pagina_alto * n_paginas }}mm; overflow: hidden }
+.abs { position: absolute }
+.senal { font-family: var(--f-senal) }
+.datos { font-family: var(--f-datos) }
+.ajustable { display: inline-block; white-space: nowrap }
+.linea { display: block; width: max-content; font-size: inherit }
+svg { display: block }
+{% block estilos %}{% endblock %}
+</style>
+<body>
+<div class="lienzo">
+{% block cuerpo %}{% endblock %}
+</div>
+<script>
+const PX_MM = 96 / 25.4;
+addEventListener("load", () => {
+  for (const el of document.querySelectorAll("[data-ancho-mm]")) {
+    const ancho = el.getBoundingClientRect().width;
+    el.style.fontSize = parseFloat(getComputedStyle(el).fontSize) * el.dataset.anchoMm * PX_MM / ancho + "px";
+  }
+  for (const el of document.querySelectorAll("[data-max-mm]")) {
+    const maximo = el.dataset.maxMm * PX_MM;
+    const lineas = el.querySelector(".linea") ? el.querySelectorAll(".linea") : [el];
+    const ancho = Math.max(...Array.from(lineas, l => l.getBoundingClientRect().width));
+    if (ancho > maximo) el.style.fontSize = parseFloat(getComputedStyle(el).fontSize) * maximo / ancho + "px";
+  }
+});
+</script>
+</html>

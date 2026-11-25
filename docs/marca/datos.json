@@ -1,0 +1,31 @@
+{
+  "proyecto": {
+    "nombre": "HomeGuard AI",
+    "lema": "Cuatro bits cuidan tu casa.",
+    "descripcion": "Seguridad residencial con visión artificial, 100 % software",
+    "enlace": "https://github.com/CHLimber/HomeGuard_AI",
+    "universidad": "Universidad Autónoma Gabriel René Moreno",
+    "facultad": "Facultad de Ingeniería en Ciencias de la Computación y Telecomunicaciones",
+    "carrera": "Ingeniería en Sistemas de Información",
+    "materia": "Programación Ensamblador",
+    "grupo": "Grupo 53",
+    "docente": "Valentin Victor Flores Guzman",
+    "lugar": "Santa Cruz de la Sierra – Bolivia, 2026"
+  },
+  "anomalias": {
+    "puerta": {"nombre": "Puerta", "detalle": "Abierta fuera de horario"},
+    "caida": {"nombre": "Caída", "detalle": "Una persona cae al piso"},
+    "fuego": {"nombre": "Fuego", "detalle": "Fuego o humo en la zona vigilada"},
+    "intrusion": {"nombre": "Intrusión", "detalle": "Un rostro desconocido en el acceso"}
+  },
+  "integrantes": [
+    {"nombres": "Álvaro", "apellidos": "Azurduy Chaulla", "anomalia": "puerta",
+     "orcid": null, "rol": null, "correo": null, "telefono": null, "github": null},
+    {"nombres": "Nilser Limber", "apellidos": "Chambi Tonconi", "anomalia": "caida",
+     "orcid": "0009-0003-4740-2429", "rol": null, "correo": null, "telefono": null, "github": null},
+    {"nombres": "Alex Yahir", "apellidos": "Lupa Cuellar", "anomalia": "fuego",
+     "orcid": "0009-0008-7387-9278", "rol": null, "correo": null, "telefono": null, "github": null},
+    {"nombres": "Aide Yhosselin", "apellidos": "Vargas Condori", "anomalia": "intrusion",
+     "orcid": "0009-0003-8667-8129", "rol": null, "correo": null, "telefono": null, "github": null}
+  ]
+}

@@ -1,0 +1,13 @@
+<div class="cara reverso{% if recortar %} recorta{% endif %}">
+  <div class="fondo" style="top:-{{ sangrado.arriba }}mm; right:-{{ sangrado.derecha }}mm; bottom:-{{ sangrado.abajo }}mm; left:-{{ sangrado.izquierda }}mm"></div>
+  <svg class="barra" viewBox="0 0 50 93" width="50mm" height="93mm">{{ barra }}</svg>
+  <div class="cabecera">
+    <span class="binario">{{ binario }}</span>
+    <span class="consigna">Junta las cuatro</span>
+  </div>
+  <div class="texto-barra">
+    <span class="bit">bit {{ bit }}</span>
+    <span class="anomalia" data-max-mm="29.5">{{ anomalia }}</span>
+    <span class="detalle">{{ detalle }}</span>
+  </div>
+</div>

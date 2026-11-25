@@ -1,0 +1,16 @@
+{% extends "base.html.j2" %}
+{% block estilos %}
+{% include "estilos_tarjeta.css" %}
+.pagina { position: relative; width: 66mm; height: 106mm; overflow: hidden; break-after: page; background: #fff }
+.pagina:last-child { break-after: auto }
+.pagina .cara { position: absolute; left: 8mm; top: 8mm }
+.marcas { position: absolute; left: 0; top: 0 }
+{% endblock %}
+{% block cuerpo %}
+{% for cara in caras %}
+<div class="pagina">
+  {{ cara }}
+  <svg class="marcas" viewBox="0 0 66 106" width="66mm" height="106mm">{{ marcas }}</svg>
+</div>
+{% endfor %}
+{% endblock %}

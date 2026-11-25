@@ -1,0 +1,35 @@
+.cara { position: relative; width: 50mm; height: 90mm }
+.cara.recorta { overflow: hidden }
+.cara .fondo { position: absolute; background: var(--esmalte) }
+
+.frente .contenido { position: absolute; left: 5mm; top: 5mm; width: 40mm; height: 80mm;
+  display: flex; flex-direction: column }
+.frente .persona { margin-top: 5mm }
+.frente .pie { margin-top: auto }
+.frente .nombre { font-family: var(--f-senal); font-size: 14.5pt; font-stretch: 87.5%; line-height: 1.1 }
+.frente .nombres { font-weight: 700 }
+.frente .apellidos { font-weight: 400 }
+.frente .rol { font-size: 7.5pt; font-weight: 600; margin-top: 1.5mm }
+.frente .institucion { font-family: var(--f-senal); font-stretch: 75%; font-weight: 400; font-size: 7.2pt; line-height: 1.2; color: var(--tinta-suave) }
+.frente .rol + .institucion, .frente .nombre + .institucion { margin-top: 1.2mm }
+.frente .cabeza { position: relative; width: 40mm; flex: none }
+.frente .logo { width: 20mm; height: 100% }
+.frente .descripcion { position: absolute; left: 24mm; width: 16mm; bottom: -0.43mm; font-size: 6.2pt; line-height: 1.25;
+  color: var(--tinta-suave); hyphens: none; overflow-wrap: normal; word-break: keep-all }
+.frente .contactos { margin-top: 1.5mm; font-family: var(--f-datos); font-size: 6pt; line-height: 1.25 }
+.frente .codigo { margin-top: 1.5mm; display: flex; align-items: flex-end; gap: 2mm }
+.frente .qr { width: 15mm; height: 15mm; flex: none }
+.frente .qr svg { width: 15mm; height: 15mm }
+.frente .enlace { font-size: 6.2pt; line-height: 1.25; color: var(--tinta-suave); white-space: nowrap }
+.frente .etiqueta { font-weight: 600; color: var(--tinta) }
+
+.reverso .barra { position: absolute; left: 0; top: 0 }
+.reverso .cabecera { position: absolute; left: 5mm; right: 5mm; top: 5mm; display: flex; justify-content: space-between; align-items: baseline }
+.reverso .binario { font-family: var(--f-datos); font-size: 8pt }
+.reverso .consigna { font-size: 6.5pt; color: var(--tinta-suave) }
+.reverso .texto-barra { position: absolute; left: 10.25mm; width: 29.5mm; bottom: 5mm; color: var(--blanco);
+  display: flex; flex-direction: column }
+.reverso .bit { font-family: var(--f-datos); font-size: 7pt; line-height: 1.1 }
+.reverso .anomalia { font-family: var(--f-senal); font-weight: 700; font-stretch: 75%; font-size: 17pt; line-height: 1;
+  text-transform: uppercase; white-space: nowrap; width: max-content; margin: 1mm 0 }
+.reverso .detalle { font-size: 7pt; line-height: 1.2; height: 2.4em }

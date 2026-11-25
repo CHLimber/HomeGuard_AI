@@ -1,0 +1,9 @@
+{% extends "base.html.j2" %}
+{% block estilos %}
+{% include "estilos_tarjeta.css" %}
+{% endblock %}
+{% block cuerpo %}
+{% for c in caras %}
+<div style="position:absolute; left:{{ c.x }}mm; top:{{ c.y }}mm">{{ c.cara }}</div>
+{% endfor %}
+{% endblock %}

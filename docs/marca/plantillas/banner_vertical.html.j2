@@ -1,0 +1,80 @@
+{% extends "base.html.j2" %}
+{% macro col(i) %}{{ m + 4 * i * u }}{% endmacro %}
+{% block estilos %}
+.escudo { left: {{ m }}mm; top: {{ m }}mm; height: 110mm }
+.institucion { left: {{ col(1) }}mm; top: {{ m }}mm; width: {{ 11 * u }}mm; height: 110mm; display: flex; flex-direction: column; justify-content: center }
+.universidad { font-family: var(--f-senal); font-weight: 600; font-size: 25mm; line-height: 1.1 }
+.subtitulos { font-size: 15mm; line-height: 1.2; color: var(--tinta-suave); margin-top: 2mm }
+.lema { font-family: var(--f-senal); font-weight: 300; font-size: 40mm; line-height: 1 }
+.barra-texto { display: flex; flex-direction: column; justify-content: flex-end; padding: 0 13mm 13mm; color: var(--esmalte) }
+.barra-texto.on { color: var(--blanco) }
+.digito { position: relative; flex: none; font-family: var(--f-senal); font-weight: 700; line-height: 1; color: var(--tinta-suave) }
+.digito span { position: absolute; white-space: nowrap }
+.on .digito { color: var(--blanco) }
+.bit { font-family: var(--f-datos); font-size: 12mm; line-height: 1; margin-top: 10mm }
+.anomalia { font-family: var(--f-senal); font-weight: 700; font-stretch: 75%; font-size: 31mm; line-height: 1; margin-top: 6mm;
+  text-transform: uppercase; white-space: nowrap; width: max-content }
+.detalle { font-size: 13mm; line-height: 1.2; height: 46.8mm; margin-top: 5mm }
+.titulo-pasos { left: {{ m }}mm; width: {{ 15 * u }}mm; font-family: var(--f-senal); font-weight: 600; font-size: 34mm; line-height: 1.1 }
+.paso-titulo { font-family: var(--f-senal); font-weight: 600; font-size: 24mm; line-height: 1.1 }
+.paso-texto { font-size: 14mm; line-height: 1.25; margin-top: 6mm }
+.frase { font-family: var(--f-senal); font-weight: 400; font-size: {{ tam_frase }}mm; line-height: 1.2; left: {{ m }}mm; width: {{ 15 * u }}mm; text-wrap: balance }
+.integrante { font-family: var(--f-senal); font-weight: 600; font-size: 19mm; line-height: 1.25; white-space: nowrap; width: max-content }
+.dato { font-size: 13mm; line-height: 1.3 }
+.balance { text-wrap: balance }
+.codigo-etiqueta { font-size: 13mm; font-weight: 600; line-height: 1.2; margin-top: 8mm }
+.banda { left: 0; width: 800mm; top: 1870mm; height: 130mm; background: var(--marco) }
+.lugar { left: {{ m }}mm; top: 1895mm; font-size: 24mm; color: var(--esmalte); white-space: nowrap }
+{% endblock %}
+{% block cuerpo %}
+<img class="abs escudo" src="{{ escudo_url }}" alt="">
+<div class="abs institucion">
+  <span class="linea universidad" data-max-mm="{{ 11 * u }}">{{ p.universidad }}</span>
+  <div class="subtitulos" data-max-mm="{{ 11 * u }}">
+    <span class="linea">{{ p.facultad }}</span>
+    <span class="linea">{{ p.carrera }}</span>
+  </div>
+</div>
+
+<svg class="abs" style="left:{{ m }}mm; top:{{ y_letras }}mm" viewBox="0 0 {{ letras.ancho }} {{ letras.alto }}" width="{{ 15 * u }}mm" height="{{ 15 * u * letras.alto / letras.ancho }}mm">{{ letras.svg }}</svg>
+<div class="abs lema ajustable" data-ancho-mm="{{ 15 * u }}" style="left:{{ m }}mm; top:{{ y_lema }}mm">{{ p.lema }}</div>
+
+<svg class="abs" style="left:{{ m }}mm; top:{{ y_casa }}mm" viewBox="0 0 15 {{ alto_casa }}" width="{{ 15 * u }}mm" height="{{ alto_casa * u }}mm">{{ casa }}</svg>
+{% for b in barras %}
+<div class="abs barra-texto{% if b.encendida %} on{% endif %}" style="left:{{ col(loop.index0) }}mm; width:{{ 3 * u }}mm; top:{{ y_casa }}mm; height:{{ alto_casa * u }}mm">
+  <div class="digito" style="font-size:{{ b.cifra.cuerpo }}mm; height:{{ b.cifra.alto }}mm"><span style="top:{{ b.cifra.arriba }}mm; left:{{ b.cifra.izq }}mm">{{ b.cifra.digito }}</span></div>
+  <div class="bit">bit {{ b.bit }}</div>
+  <div class="anomalia" data-max-mm="{{ 3 * u - 26 }}">{{ b.nombre }}</div>
+  <div class="detalle">{{ b.detalle }}</div>
+</div>
+{% endfor %}
+
+<div class="abs titulo-pasos" style="top:{{ y_titulo }}mm">{{ titulo_pasos }}</div>
+{% for paso in pasos %}
+<div class="abs" style="left:{{ col(loop.index0) }}mm; width:{{ 3 * u }}mm; top:{{ y_pasos }}mm">
+  <div class="paso-titulo">{{ paso.titulo }}</div>
+  <div class="paso-texto">{{ paso.texto }}</div>
+</div>
+{% endfor %}
+
+<div class="abs frase" style="top:{{ y_frase }}mm">{{ frase }}</div>
+
+<div class="abs" style="left:{{ m }}mm; top:{{ y_final }}mm; width:{{ 7 * u }}mm">
+  {% for n in integrantes %}<div class="integrante" data-max-mm="{{ 7 * u }}">{{ n }}</div>{% endfor %}
+</div>
+<div class="abs dato" style="left:{{ col(2) }}mm; width:{{ 3 * u }}mm; top:{{ y_final }}mm">
+  <div>{{ p.materia }}</div>
+  <div>{{ p.grupo }}</div>
+  <div>Docente:</div>
+  <div class="balance">{{ p.docente }}</div>
+</div>
+{% if qr %}
+<div class="abs" style="left:{{ col(3) }}mm; width:{{ 3 * u }}mm; top:{{ y_final }}mm">
+  <div style="width:{{ 3 * u }}mm; height:{{ 3 * u }}mm">{{ qr }}</div>
+  <div class="codigo-etiqueta">Código del proyecto</div>
+</div>
+{% endif %}
+
+<div class="abs banda"></div>
+<div class="abs lugar">{{ p.lugar }}</div>
+{% endblock %}
