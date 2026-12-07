@@ -12,7 +12,11 @@
       </div>
       {% if p.rol %}<div class="rol">{{ p.rol }}</div>{% endif %}
       <span class="linea institucion" data-max-mm="40">{{ carrera }}</span>
-      <span class="linea institucion" data-max-mm="40">UAGRM · {{ grupo }}</span>
+      <span class="linea institucion" data-max-mm="40">UAGRM{% if p.semestre %} · {{ p.semestre }}{% endif %} · {{ grupo }}</span>
+    </div>
+    <div class="logos-facultad">
+      <img class="sobre-esmalte" src="{{ iicct_url }}" alt="">
+      <img src="{{ escudo_url }}" alt="">
     </div>
     <div class="pie">
       {% if contactos %}

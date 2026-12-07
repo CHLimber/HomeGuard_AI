@@ -1,0 +1,211 @@
+{% extends "base.html.j2" %}
+{% block estilos %}
+.pagina { position: relative; width: {{ pagina_ancho }}mm; height: {{ pagina_alto }}mm; overflow: hidden; break-after: page; background: var(--blanco) }
+.pagina:last-child { break-after: auto }
+.hoja { position: absolute; left: {{ margen_impresion }}mm; top: {{ margen_impresion }}mm; right: {{ margen_impresion }}mm; bottom: {{ margen_impresion }}mm; background: var(--esmalte) }
+.marcas { position: absolute; left: 0; top: 0 }
+.paneles { position: absolute; left: 0; top: 0; width: {{ pagina_ancho }}mm; height: {{ pagina_alto }}mm; display: flex }
+.panel { flex: none; height: 100%; padding: 14mm 8mm; display: flex; flex-direction: column; font-size: 10pt; line-height: 1.4 }
+.panel:first-child { padding-left: 10mm }
+.panel:last-child { padding-right: 10mm }
+h2 { font-family: var(--f-senal); font-weight: 700; font-stretch: 87.5%; font-size: 17pt; line-height: 1.05; margin-bottom: 3.5mm }
+h3 { font-family: var(--f-senal); font-weight: 700; font-stretch: 87.5%; font-size: 11pt; line-height: 1.1; margin: 5mm 0 1.5mm }
+p, li { text-wrap: pretty }
+p + p { margin-top: 2mm }
+.suave { color: var(--tinta-suave) }
+.etiqueta { font-family: var(--f-datos); font-size: 7pt; line-height: 1.2; text-transform: uppercase; color: var(--tinta-suave) }
+.pie-panel { margin-top: auto }
+
+.portada .eyebrow { font-family: var(--f-datos); font-size: 7.5pt; text-transform: uppercase; color: var(--tinta-suave); white-space: nowrap }
+.portada .casa { position: relative; margin-top: 6mm }
+.portada .letras { margin-top: 7mm }
+.portada .lema { align-self: flex-start; font-family: var(--f-senal); font-weight: 300; font-size: 8mm; line-height: 1; margin-top: 4mm }
+.portada .descripcion { margin-top: 3mm; font-size: 11pt; line-height: 1.3; color: var(--tinta-suave); text-wrap: balance }
+.portada .logos { margin-top: auto; display: flex; justify-content: space-between; align-items: center }
+.portada .logos img { height: 20mm }
+.barra-texto { position: absolute; top: 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 2.4mm 4.5mm; color: var(--esmalte) }
+.barra-texto.on { color: var(--blanco) }
+.digito { position: relative; flex: none; font-family: var(--f-senal); font-weight: 700; line-height: 1; color: var(--tinta-suave) }
+.digito span { position: absolute; white-space: nowrap }
+.on .digito { color: var(--blanco) }
+.barra-texto .anomalia { font-family: var(--f-senal); font-weight: 700; font-stretch: 75%; font-size: 2.8mm; line-height: 1; margin-top: 2.5mm;
+  text-transform: uppercase; white-space: nowrap; width: max-content }
+
+.equipo { list-style: none }
+.equipo li { display: flex; align-items: center; gap: 3mm; padding: 1.8mm 0; border-top: 0.2mm solid var(--esmalte-2) }
+.equipo li:last-child { border-bottom: 0.2mm solid var(--esmalte-2) }
+.equipo .mini { width: 11mm; flex: none }
+.equipo .nombre { font-family: var(--f-senal); font-weight: 700; font-stretch: 87.5%; font-size: 10.5pt; line-height: 1.1 }
+.equipo .detecta { font-size: 9pt; color: var(--tinta-suave) }
+.grupo { font-family: var(--f-datos); font-size: 9pt; margin: -2mm 0 3.5mm; color: var(--tinta-suave) }
+.dato { margin-top: 2.4mm }
+.codigo { display: flex; align-items: flex-end; gap: 3mm }
+.codigo .qr { width: 24mm; height: 24mm; flex: none }
+.codigo .qr svg { width: 100%; height: 100% }
+.codigo .enlace { font-family: var(--f-datos); font-size: 7pt; line-height: 1.3; white-space: nowrap }
+.codigo .enlace strong { display: block; font-family: var(--f-texto); font-size: 8.5pt; font-weight: 600; margin-bottom: 0.8mm }
+
+.necesitas { list-style: none }
+.solapa, .tecnico { font-size: 10.5pt }
+.solapa .tarjeta { flex: none; display: block; margin-top: auto }
+.solapa .tarjeta h3 { margin-top: 0 }
+.necesitas li { padding-left: 4mm; position: relative; margin-top: 1.5mm }
+.necesitas li::before { content: ""; position: absolute; left: 0; top: 2.2mm; width: 1.8mm; height: 1.8mm; background: var(--marco); border-radius: 0.3mm }
+
+.tarjeta { flex: 1; align-items: center; display: flex; gap: 3.2mm; background: var(--esmalte-claro); padding: 3mm; margin-top: 3mm }
+.tarjeta .mini { width: 13mm; flex: none; align-self: flex-start; padding-top: 1mm }
+.tarjeta .bit { font-family: var(--f-datos); font-size: 7pt; color: var(--tinta-suave); line-height: 1.2 }
+.tarjeta .nombre { font-family: var(--f-senal); font-weight: 700; font-stretch: 75%; font-size: 15pt; line-height: 1.25; text-transform: uppercase }
+.tarjeta .detalle { font-weight: 600; font-size: 9.5pt; line-height: 1.3; margin-top: 0.6mm }
+.tarjeta .como { font-size: 9.5pt; line-height: 1.35; color: var(--tinta-suave); margin-top: 1mm }
+
+.pasos { font-size: 11pt; list-style: none; counter-reset: paso; margin-top: 3mm; flex: 1; display: flex; flex-direction: column; justify-content: space-between }
+.pasos > li { position: relative; padding: 0 0 4.2mm 9mm; border-left: 0.5mm solid var(--esmalte-2); margin-left: 3mm }
+.pasos > li:last-child { border-left-color: transparent; padding-bottom: 0 }
+.pasos > li::before { counter-increment: paso; content: counter(paso); position: absolute; left: -3.5mm; top: 0; width: 6.5mm; height: 6.5mm; border-radius: 0.8mm;
+  background: var(--marco); color: var(--esmalte); font-family: var(--f-datos); font-size: 9pt; line-height: 6.5mm; text-align: center }
+.pasos .paso-titulo { font-family: var(--f-senal); font-weight: 700; font-stretch: 87.5%; font-size: 14pt; line-height: 1.1; margin: 0.6mm 0 0.8mm }
+.pasos ul { list-style: none; margin-top: 1.2mm }
+.pasos ul li { margin-top: 1.2mm }
+.pasos ul b { font-weight: 600 }
+
+.cifra { display: flex; align-items: baseline; gap: 3mm; margin-top: 2.5mm }
+.cifra .numero { font-family: var(--f-senal); font-weight: 700; font-stretch: 87.5%; font-size: 40pt; line-height: 1 }
+.cifra .leyenda { font-size: 9pt; line-height: 1.3; color: var(--tinta-suave) }
+.requisito { display: flex; align-items: baseline; gap: 3mm; margin-top: 2.5mm }
+.requisito .numero { font-family: var(--f-senal); font-weight: 700; font-stretch: 87.5%; font-size: 24pt; line-height: 1; white-space: nowrap }
+.tecnologias { display: flex; flex-wrap: wrap; gap: 1.4mm; list-style: none; margin-top: 2.5mm }
+.tecnologias li { font-family: var(--f-datos); font-size: 7.5pt; line-height: 1; padding: 1.3mm 1.8mm; background: var(--esmalte-claro); border-radius: 0.6mm }
+.nota { font-size: 9pt; margin-top: 2mm; line-height: 1.35; color: var(--tinta-suave) }
+{% endblock %}
+{% block cuerpo %}
+{% for cara in caras %}
+<div class="pagina">
+  <div class="hoja"></div>
+  <div class="paneles">
+  {% if cara.nombre == "exterior" %}
+    <section class="panel portada" style="width:{{ cara.anchos[0] }}mm">
+      <div class="eyebrow">{{ p.materia }} · UAGRM</div>
+      <div class="casa" style="height:{{ casa.u * casa.alto_casa }}mm">
+        <svg viewBox="0 0 15 {{ casa.alto_casa }}" width="{{ 15 * casa.u }}mm" height="{{ casa.u * casa.alto_casa }}mm">{{ casa.casa }}</svg>
+        {% for b in casa.barras %}
+        <div class="barra-texto{% if b.encendida %} on{% endif %}" style="left:{{ 4 * loop.index0 * casa.u }}mm; width:{{ 3 * casa.u }}mm">
+          <div class="digito" style="font-size:{{ b.cifra.cuerpo }}mm; height:{{ b.cifra.alto }}mm"><span style="top:{{ b.cifra.arriba }}mm; left:{{ b.cifra.izq }}mm">{{ b.cifra.digito }}</span></div>
+          <div class="anomalia">{{ b.nombre }}</div>
+        </div>
+        {% endfor %}
+      </div>
+      <svg class="letras" viewBox="0 0 {{ letras.ancho }} {{ letras.alto }}" width="{{ 15 * casa.u }}mm" height="{{ 15 * casa.u * letras.alto / letras.ancho }}mm">{{ letras.svg }}</svg>
+      <div class="lema ajustable" data-ancho-mm="{{ 15 * casa.u }}">{{ p.lema }}</div>
+      <div class="descripcion">{{ p.descripcion }}</div>
+      <div class="logos">
+        <img class="sobre-esmalte" src="{{ iicct_url }}" alt="Investigación FICCT">
+        <img src="{{ escudo_url }}" alt="Escudo FICCT">
+      </div>
+    </section>
+
+    <section class="panel contraportada" style="width:{{ cara.anchos[1] }}mm">
+      <h2>Equipo</h2>
+      <div class="grupo">{{ p.grupo }}</div>
+      <ul class="equipo">
+        {% for i in integrantes %}
+        <li>
+          <div class="mini">{{ i.mini }}</div>
+          <div>
+            <div class="nombre">{{ i.nombre }}</div>
+            <div class="detecta">Detecta: {{ i.anomalia }}</div>
+            {% for c in i.contactos %}<div class="etiqueta">{{ c }}</div>{% endfor %}
+          </div>
+        </li>
+        {% endfor %}
+      </ul>
+      <div class="dato"><div class="etiqueta">Carrera</div>{{ p.carrera }}<br>{{ semestre }}</div>
+      <div class="dato"><div class="etiqueta">Materia</div>{{ p.materia }}</div>
+      <div class="dato"><div class="etiqueta">Docente</div>{{ p.docente }}</div>
+      <div class="dato"><div class="etiqueta">Universidad (UAGRM)</div>{{ p.universidad }}</div>
+      <div class="dato"><div class="etiqueta">Facultad (FICCT)</div>{{ p.facultad }}</div>
+      <div class="dato"><div class="etiqueta">Lugar</div>{{ p.lugar }}</div>
+      {% if qr %}
+      <div class="pie-panel codigo">
+        <div class="qr">{{ qr }}</div>
+        <div class="enlace"><strong>Código del proyecto</strong>{% for l in enlace_lineas %}<div>{{ l }}</div>{% endfor %}</div>
+      </div>
+      {% endif %}
+    </section>
+
+    <section class="panel solapa" style="width:{{ cara.anchos[2] }}mm">
+      <h2>¿Qué es?</h2>
+      <p>HomeGuard AI es un sistema de seguridad residencial hecho solo con software. Una laptop con Python recibe el video de una a tres cámaras y avisa en el momento en que detecta algo anormal en casa.</p>
+      <h3>El problema</h3>
+      <p>Vigilar una casa suele pedir cámaras especiales y un servicio en la nube. Aquí bastan una laptop y los celulares que ya tienes, usados como cámaras.</p>
+      <p>Cuando la alarma se confirma, suena en el panel de un celular o tablet, llega una foto por Telegram y todo queda registrado.</p>
+      <div class="tarjeta">
+      <div>
+      <h3>Qué necesitas</h3>
+      <ul class="necesitas">
+        <li>Una laptop con Windows, Linux o macOS, sin GPU</li>
+        <li>La webcam y, si quieres, celulares con IP Webcam o DroidCam</li>
+        <li>Una misma red Wi-Fi para el panel</li>
+        <li>Un bot de Telegram para las fotos</li>
+      </ul>
+      </div>
+      </div>
+    </section>
+  {% else %}
+    <section class="panel" style="width:{{ cara.anchos[0] }}mm">
+      <h2>Qué detecta</h2>
+      <p class="suave">Cuatro anomalías, cuatro bits. Cada una enciende su lámpara en el panel.</p>
+      {% for a in anomalias %}
+      <div class="tarjeta">
+        <div class="mini">{{ a.mini }}</div>
+        <div>
+          <div class="bit">bit {{ a.bit }} · {{ a.binario }}</div>
+          <div class="nombre">{{ a.nombre }}</div>
+          <div class="detalle">{{ a.detalle }}</div>
+          <div class="como">{{ a.como }}</div>
+        </div>
+      </div>
+      {% endfor %}
+    </section>
+
+    <section class="panel" style="width:{{ cara.anchos[1] }}mm">
+      <h2>{{ titulo_pasos }}</h2>
+      <ol class="pasos">
+        {% for paso in pasos %}
+        <li>
+          <div class="paso-titulo">{{ paso.titulo }}</div>
+          {{ paso.texto }}
+          {% if paso.salidas %}
+          <ul>{% for s in paso.salidas %}<li><b>{{ s.titulo }}.</b> {{ s.texto }}</li>{% endfor %}</ul>
+          {% endif %}
+        </li>
+        {% endfor %}
+      </ol>
+    </section>
+
+    <section class="panel tecnico" style="width:{{ cara.anchos[2] }}mm">
+      <h2>Hecho con bits</h2>
+      <p>Antes de analizar, cada imagen se prepara con operaciones de bits (AND, OR, XOR y desplazamientos) aplicadas a toda la matriz a la vez, sin recorrer los píxeles uno por uno.</p>
+      <div class="cifra">
+        <div class="numero">{{ veces }}×</div>
+        <div class="leyenda">más rápido que el bucle Python: {{ d_ms }} ms contra {{ a_ms }} ms por frame.</div>
+      </div>
+      <p class="nota">Primer filtro de fuego, frame de 640 × 480, medido en la laptop de desarrollo. La comparación es contra el bucle en Python, no contra OpenCV.</p>
+      <h3>Menos de 2 segundos</h3>
+      <div class="requisito">
+        <div class="numero">&lt; 2 s</div>
+        <div class="leyenda">es el requisito, de la detección a la alarma en el panel.</div>
+      </div>
+      <p class="nota">En una prueba local con videos de demostración (panel y servidor en la misma máquina, sin Telegram) la alerta llegó al panel en entre 4 y 18 ms. Falta medirla con eventos reales y con Telegram.</p>
+      <h3>100 % software</h3>
+      <p>Sin nube ni hardware especial: todo se analiza en la laptop, sin GPU. Solo Telegram necesita internet.</p>
+      <ul class="tecnologias">
+        {% for t in tecnologias %}<li>{{ t }}</li>{% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+  </div>
+  {% if cara.marcas %}<svg class="marcas" viewBox="0 0 {{ pagina_ancho }} {{ pagina_alto }}" width="{{ pagina_ancho }}mm" height="{{ pagina_alto }}mm">{{ cara.marcas }}</svg>{% endif %}
+</div>
+{% endfor %}
+{% endblock %}

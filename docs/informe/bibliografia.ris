@@ -1,0 +1,447 @@
+TY  - COMP
+AU  - Blackshear, B.
+TI  - Frigate NVR
+PY  - 2024
+PB  - GitHub
+N1  - Software
+UR  - https://github.com/blakeblackshear/frigate
+LA  - en
+ID  - Bla24
+ER  - 
+
+TY  - JOUR
+AU  - Bradski, G.
+TI  - The OpenCV library
+JO  - Dr. Dobb's Journal of Software Tools
+PY  - 2000
+VL  - 25
+IS  - 11
+SP  - 120
+EP  - 125
+LA  - en
+ID  - Bra00
+ER  - 
+
+TY  - CPAPER
+AU  - Chen, T.-H.
+AU  - Wu, P.-H.
+AU  - Chiou, Y.-C.
+TI  - An early fire-detection method based on image processing
+T2  - 2004 International Conference on Image Processing (ICIP '04)
+PY  - 2004
+VL  - 3
+SP  - 1707
+EP  - 1710
+PB  - IEEE
+CY  - Singapur
+DO  - 10.1109/ICIP.2004.1421401
+LA  - en
+ID  - Che04
+ER  - 
+
+TY  - JOUR
+AU  - de Venâncio, P. V. A. B.
+AU  - Lisboa, A. C.
+AU  - Barbosa, A. V.
+TI  - An automatic fire detection system based on deep convolutional neural networks for low-power, resource-constrained devices
+JO  - Neural Computing and Applications
+PY  - 2022
+VL  - 34
+IS  - 18
+SP  - 15349
+EP  - 15368
+DO  - 10.1007/s00521-022-07467-z
+LA  - en
+ID  - deV22
+ER  - 
+
+TY  - RPRT
+AU  - Fette, I.
+AU  - Melnikov, A.
+TI  - The WebSocket protocol
+PY  - 2011
+DA  - 2011/12
+PB  - Internet Engineering Task Force
+M3  - RFC
+SN  - 6455
+DO  - 10.17487/RFC6455
+LA  - en
+ID  - Fet11
+ER  - 
+
+TY  - BOOK
+AU  - Gonzalez, R. C.
+AU  - Woods, R. E.
+TI  - Digital image processing
+PY  - 2018
+ET  - 4.ª
+PB  - Pearson
+LA  - en
+ID  - Gon18
+ER  - 
+
+TY  - JOUR
+AU  - Harris, C. R.
+AU  - Millman, K. J.
+AU  - van der Walt, S. J.
+AU  - Gommers, R.
+AU  - Virtanen, P.
+AU  - Cournapeau, D.
+AU  - Wieser, E.
+AU  - Taylor, J.
+AU  - Berg, S.
+AU  - Smith, N. J.
+AU  - Kern, R.
+AU  - Picus, M.
+AU  - Hoyer, S.
+AU  - van Kerkwijk, M. H.
+AU  - Brett, M.
+AU  - Haldane, A.
+AU  - Fernández del Río, J.
+AU  - Wiebe, M.
+AU  - Peterson, P.
+AU  - Gérard-Marchant, P.
+AU  - Sheppard, K.
+AU  - Reddy, T.
+AU  - Weckesser, W.
+AU  - Abbasi, H.
+AU  - Gohlke, C.
+AU  - Oliphant, T. E.
+TI  - Array programming with NumPy
+JO  - Nature
+PY  - 2020
+VL  - 585
+IS  - 7825
+SP  - 357
+EP  - 362
+DO  - 10.1038/s41586-020-2649-2
+LA  - en
+ID  - Har20
+ER  - 
+
+TY  - BOOK
+AU  - Hernández Sampieri, R.
+AU  - Mendoza Torres, C. P.
+TI  - Metodología de la investigación: Las rutas cuantitativa, cualitativa y mixta
+PY  - 2018
+PB  - McGraw-Hill Interamericana
+CY  - Ciudad de México
+LA  - es
+ID  - Her18
+ER  - 
+
+TY  - ELEC
+AU  - Instituto Nacional de Estadística
+TI  - Censo 2024: Bolivia se consolida como país de centros urbanos
+T2  - Censo de Población y Vivienda 2024
+PY  - 2025
+N1  - Nota de prensa
+UR  - https://cpv2024.ine.gob.bo/index.php/censo-2024-bolivia-se-consolida-como-pais-de-centros-urbanos/
+Y2  - 2026/10/31/
+LA  - es
+ID  - INE25
+ER  - 
+
+TY  - ELEC
+AU  - Intel Corporation
+TI  - Intel® intrinsics guide
+T2  - Intel
+UR  - https://www.intel.com/content/www/us/en/docs/intrinsics-guide/index.html
+Y2  - 2026/10/31/
+LA  - en
+ID  - Int26
+ER  - 
+
+TY  - BOOK
+AU  - Irvine, K. R.
+TI  - Assembly language for x86 processors
+PY  - 2019
+ET  - 8.ª
+PB  - Pearson
+LA  - en
+ID  - Irv19
+ER  - 
+
+TY  - COMP
+AU  - Jocher, G.
+AU  - Chaurasia, A.
+AU  - Qiu, J.
+TI  - Ultralytics YOLOv8
+PY  - 2023
+PB  - GitHub
+N1  - Versión 8.0.0
+N1  - Software
+UR  - https://github.com/ultralytics/ultralytics
+LA  - en
+ID  - Joc23
+ER  - 
+
+TY  - JOUR
+AU  - Kothari, V. P.
+AU  - Chakurkar, P. S.
+TI  - Towards safer environments: A YOLO and MediaPipe-based human fall detection system with alert automation
+JO  - MethodsX
+PY  - 2025
+VL  - 15
+SP  - 103623
+DO  - 10.1016/j.mex.2025.103623
+LA  - en
+ID  - Kot25
+ER  - 
+
+TY  - CPAPER
+AU  - Lin, T.-Y.
+AU  - Maire, M.
+AU  - Belongie, S.
+AU  - Hays, J.
+AU  - Perona, P.
+AU  - Ramanan, D.
+AU  - Dollár, P.
+AU  - Zitnick, C. L.
+TI  - Microsoft COCO: Common objects in context
+T2  - Computer Vision – ECCV 2014
+PY  - 2014
+SP  - 740
+EP  - 755
+PB  - Springer
+CY  - Zúrich
+DO  - 10.1007/978-3-319-10602-1_48
+LA  - en
+ID  - Lin14
+ER  - 
+
+TY  - RPRT
+AU  - Lugaresi, C.
+AU  - Tang, J.
+AU  - Nash, H.
+AU  - McClanahan, C.
+AU  - Uboweja, E.
+AU  - Hays, M.
+AU  - Zhang, F.
+AU  - Chang, C.-L.
+AU  - Yong, M. G.
+AU  - Lee, J.
+AU  - Chang, W.-T.
+AU  - Hua, W.
+AU  - Georg, M.
+AU  - Grundmann, M.
+TI  - MediaPipe: A framework for building perception pipelines
+PY  - 2019
+PB  - arXiv
+M3  - Preimpresión
+SN  - arXiv:1906.08172
+DO  - 10.48550/arXiv.1906.08172
+LA  - en
+ID  - Lug19
+ER  - 
+
+TY  - ELEC
+AU  - Mozilla
+TI  - Vibration API
+T2  - MDN Web Docs
+UR  - https://developer.mozilla.org/es/docs/Web/API/Vibration_API
+Y2  - 2026/10/31/
+LA  - es
+ID  - MozV
+ER  - 
+
+TY  - ELEC
+AU  - Mozilla
+TI  - Web Audio API
+T2  - MDN Web Docs
+UR  - https://developer.mozilla.org/es/docs/Web/API/Web_Audio_API
+Y2  - 2026/10/31/
+LA  - es
+ID  - MozW
+ER  - 
+
+TY  - COMP
+AU  - OpenCV
+TI  - OpenCV Zoo: YuNet y SFace
+PY  - 2023
+PB  - GitHub
+N1  - Software
+UR  - https://github.com/opencv/opencv_zoo
+LA  - en
+ID  - Ope23
+ER  - 
+
+TY  - ELEC
+AU  - OpenCV
+TI  - Universal intrinsics
+T2  - OpenCV 4.10.0 Documentation
+PY  - 2024
+UR  - https://docs.opencv.org/4.10.0/df/d91/group__core__hal__intrin.html
+Y2  - 2026/10/31/
+LA  - en
+ID  - Ope24
+ER  - 
+
+TY  - NEWS
+AU  - Opinión
+TI  - ¿Cuáles son los días y horas de mayor riesgo de robos en Bolivia? Descúbrelo aquí
+T2  - Opinión
+PY  - 2024
+DA  - 2024/05/20
+UR  - https://www.opinion.com.bo/articulo/policial/cuales-son-dias-horas-mayor-riesgo-robos-bolivia-descubrelo-aqui/20240519181843945739.html
+LA  - es
+ID  - Opi24
+ER  - 
+
+TY  - ELEC
+AU  - Organización Mundial de la Salud
+TI  - Caídas
+T2  - Organización Mundial de la Salud
+PY  - 2021
+DA  - 2021/04/26
+N1  - Nota descriptiva
+UR  - https://www.who.int/es/news-room/fact-sheets/detail/falls
+Y2  - 2026/10/31/
+LA  - es
+ID  - OMS21
+ER  - 
+
+TY  - COMP
+AU  - rabahdev
+TI  - fire-smoke-yolov8n
+PB  - Hugging Face
+N1  - Modelo de aprendizaje automático
+UR  - https://huggingface.co/rabahdev/fire-smoke-yolov8n
+Y2  - 2026/10/31/
+LA  - en
+ID  - Rab26
+ER  - 
+
+TY  - JOUR
+AU  - Rahman, S.
+AU  - Jamee, S. M. H.
+AU  - Rafi, J. K.
+AU  - Juthi, J. S.
+AU  - Sajib, A. A.
+AU  - Uddin, J.
+TI  - Real-time smoke and fire detection using you only look once v8-based advanced computer vision and deep learning
+JO  - International Journal of Advances in Applied Sciences
+PY  - 2024
+VL  - 13
+IS  - 4
+SP  - 987
+EP  - 999
+DO  - 10.11591/ijaas.v13.i4.pp987-999
+LA  - en
+ID  - Rah24
+ER  - 
+
+TY  - COMP
+AU  - Ramírez, S.
+TI  - FastAPI
+PY  - 2024
+PB  - FastAPI
+N1  - Software
+UR  - https://fastapi.tiangolo.com
+LA  - en
+ID  - Ram24
+ER  - 
+
+TY  - CPAPER
+AU  - Redmon, J.
+AU  - Divvala, S.
+AU  - Girshick, R.
+AU  - Farhadi, A.
+TI  - You only look once: Unified, real-time object detection
+T2  - Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition
+PY  - 2016
+SP  - 779
+EP  - 788
+PB  - IEEE
+CY  - Las Vegas
+DO  - 10.1109/CVPR.2016.91
+LA  - en
+ID  - Red16
+ER  - 
+
+TY  - COMP
+AU  - Roboflow
+TI  - Supervision: Reusable computer vision tools
+PY  - 2024
+PB  - GitHub
+N1  - Software
+UR  - https://github.com/roboflow/supervision
+LA  - en
+ID  - Rob24
+ER  - 
+
+TY  - BOOK
+AU  - Sommerville, I.
+TI  - Software engineering
+PY  - 2016
+ET  - 10.ª
+PB  - Pearson
+LA  - en
+ID  - Som16
+ER  - 
+
+TY  - ELEC
+AU  - Telegram
+TI  - Telegram Bot API
+T2  - Telegram APIs
+UR  - https://core.telegram.org/bots/api
+Y2  - 2026/10/31/
+LA  - en
+ID  - Tel26
+ER  - 
+
+TY  - JOUR
+AU  - Wu, W.
+AU  - Peng, H.
+AU  - Yu, S.
+TI  - YuNet: A tiny millisecond-level face detector
+JO  - Machine Intelligence Research
+PY  - 2023
+VL  - 20
+IS  - 5
+SP  - 656
+EP  - 665
+DO  - 10.1007/s11633-023-1423-y
+LA  - en
+ID  - Wu23
+ER  - 
+
+TY  - CPAPER
+AU  - Zhang, Y.
+AU  - Sun, P.
+AU  - Jiang, Y.
+AU  - Yu, D.
+AU  - Weng, F.
+AU  - Yuan, Z.
+AU  - Luo, P.
+AU  - Liu, W.
+AU  - Wang, X.
+TI  - ByteTrack: Multi-object tracking by associating every detection box
+T2  - Computer Vision – ECCV 2022
+PY  - 2022
+SP  - 1
+EP  - 21
+PB  - Springer
+CY  - Tel Aviv
+DO  - 10.1007/978-3-031-20047-2_1
+LA  - en
+ID  - Zha22
+ER  - 
+
+TY  - JOUR
+AU  - Zhong, Y.
+AU  - Deng, W.
+AU  - Hu, J.
+AU  - Zhao, D.
+AU  - Li, X.
+AU  - Wen, D.
+TI  - SFace: Sigmoid-constrained hypersphere loss for robust face recognition
+JO  - IEEE Transactions on Image Processing
+PY  - 2021
+VL  - 30
+SP  - 2587
+EP  - 2598
+DO  - 10.1109/TIP.2020.3048632
+LA  - en
+ID  - Zho21
+ER  - 

@@ -6,9 +6,9 @@
     "enlace": "https://github.com/CHLimber/HomeGuard_AI",
     "universidad": "Universidad Autónoma Gabriel René Moreno",
     "facultad": "Facultad de Ingeniería en Ciencias de la Computación y Telecomunicaciones",
-    "carrera": "Ingeniería en Sistemas de Información",
+    "carrera": "Ingeniería en Sistemas",
     "materia": "Programación Ensamblador",
-    "grupo": "Grupo 53",
+    "grupo": "Grupo 13",
     "docente": "Valentin Victor Flores Guzman",
     "lugar": "Santa Cruz de la Sierra – Bolivia, 2026"
   },
@@ -20,12 +20,16 @@
   },
   "integrantes": [
     {"nombres": "Álvaro", "apellidos": "Azurduy Chaulla", "anomalia": "puerta",
+     "semestre": "4.º semestre", "registro": "222007540",
      "orcid": null, "rol": null, "correo": null, "telefono": null, "github": null},
     {"nombres": "Nilser Limber", "apellidos": "Chambi Tonconi", "anomalia": "caida",
+     "semestre": "4.º semestre", "registro": "223042137",
      "orcid": "0009-0003-4740-2429", "rol": null, "correo": null, "telefono": null, "github": null},
     {"nombres": "Alex Yahir", "apellidos": "Lupa Cuellar", "anomalia": "fuego",
+     "semestre": "4.º semestre", "registro": "222067969",
      "orcid": "0009-0008-7387-9278", "rol": null, "correo": null, "telefono": null, "github": null},
     {"nombres": "Aide Yhosselin", "apellidos": "Vargas Condori", "anomalia": "intrusion",
+     "semestre": "4.º semestre", "registro": "225044625",
      "orcid": "0009-0003-8667-8129", "rol": null, "correo": null, "telefono": null, "github": null}
   ]
 }

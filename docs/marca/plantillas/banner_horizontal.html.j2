@@ -4,6 +4,8 @@
 .lema { font-family: var(--f-senal); font-weight: 300; font-size: 40mm; line-height: 1; left: 90mm; top: 195mm }
 .descripcion { left: 90mm; top: 268mm; width: 700mm; font-size: 21mm; line-height: 1.2; color: var(--tinta-suave) }
 .pie { left: 90mm; top: 440mm; font-size: 17mm; line-height: 1; white-space: nowrap }
+.logo-iicct { left: 185mm; top: 315mm; height: 105mm }
+.logo-escudo { left: 90mm; top: 322mm; height: 90mm }
 .barra-texto { display: flex; flex-direction: column; justify-content: flex-end; padding: 0 10mm 30mm; color: var(--esmalte) }
 .barra-texto.on { color: var(--blanco) }
 .digito { position: relative; flex: none; font-family: var(--f-senal); font-weight: 700; line-height: 1; color: var(--tinta-suave) }
@@ -16,6 +18,8 @@
 <svg class="abs letras" viewBox="0 0 {{ letras.ancho }} {{ letras.alto }}" width="700mm" height="{{ 700 * letras.alto / letras.ancho }}mm">{{ letras.svg }}</svg>
 <div class="abs lema ajustable" data-ancho-mm="700">{{ p.lema }}</div>
 <div class="abs descripcion">{{ p.descripcion }}</div>
+<img class="abs logo-escudo" src="{{ escudo_url }}" alt="Escudo FICCT">
+<img class="abs sobre-esmalte logo-iicct" src="{{ iicct_url }}" alt="Investigación FICCT">
 <div class="abs pie">UAGRM · {{ p.carrera }}</div>
 
 <svg class="abs" style="left:{{ x_casa }}mm; top:{{ y_casa }}mm" viewBox="0 0 15 {{ alto_casa }}" width="540mm" height="{{ u * alto_casa }}mm">{{ casa }}</svg>

@@ -276,3 +276,20 @@ funcione en una demo en vivo**.
     resultados preliminares y un párrafo que los explica, limitaciones 6.3 y Tabla C1 del Anexo C (confianza de
     YuNet 0,8, humo 0,7, ventana de 1,5 s y tres filas nuevas). Se editó el XML del documento directamente; no se
     tocaron las ecuaciones numeradas, así que el desplome está descrito en el texto y no como ecuación aparte.
+60. **Logos institucionales en la marca (01/12/2026).** Las piezas llevan el logo FICCT Investigación y el escudo de la
+    facultad (`docs/marca/facultad/` y `docs/marca/escudo_facultad.png`), siempre en una franja o pie por debajo de
+    HomeGuard AI y sobre esmalte. El JPEG del logo trae fondo blanco y sombra, y se funde con `mix-blend-mode:
+    multiply` en vez de recortarse. Para el escudo se usa `escudo_facultad.png` (462x600 px) y no `Escudo_FICCT.png`
+    (250x325 px): a 150 ppp llega a 78x101 mm contra 42x55 mm. El reverso de las tarjetas no lleva logos, para no
+    tocar la geometría de la casa. Las tarjetas muestran semestre, grupo (13) y registro, y el grupo de `datos.json`
+    pasó de 53 a 13.
+61. **Tríptico del proyecto (01/12/2026).** `scripts/generar_marca.py --solo triptico` (y también en "todo") genera
+    `docs/marca/triptico/`: un PDF de 2 páginas en carta horizontal (exterior e interior, doble cara volteando por el lado
+    corto) y un PNG de cada cara a 300 ppp. Es un tríptico en C: la solapa es 10 mm más angosta que los otros dos
+    paneles (86,47 contra 96,47 mm). Para el texto solo se usaron hechos verificados: la cifra de 80× sale de
+    `docs/benchmark.csv` (variante D contra A, y el texto aclara que es contra el bucle Python y no contra OpenCV), la
+    latencia de 4 a 18 ms se presenta como prueba local en `--demo` sin Telegram y con la aclaración de que falta
+    medirla con eventos reales, y no se citan precisión ni exhaustividad (los 11 de 12 de caídas dependen de repetir la
+    última pose, y los demás bancos son sintéticos o de internet) ni la Fase 7. La fuente de cada cifra está en
+    `docs/marca/README.md`. El código QR del repositorio sale del `enlace` de `datos.json`. Los contactos se muestran
+    solo si existen (teléfono, correo o github): hoy no hay, y no se imprimen registros ni ORCID.

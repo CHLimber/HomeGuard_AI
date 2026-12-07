@@ -5,11 +5,11 @@ anomalía, que son lámparas de un anunciador. Apagada = oscura, encendida = roj
 
 Uso:
     python scripts/generar_marca.py                  todo
-    python scripts/generar_marca.py --solo logo      o banner, o tarjetas
+    python scripts/generar_marca.py --solo logo      o banner, tarjetas o triptico
 
 Entradas: docs/marca/datos.json (editable), docs/marca/letras.json (letras trazadas, ver README),
-docs/marca/escudo_facultad.png y las plantillas de docs/marca/plantillas/.
-Salida: docs/marca/logo/ (SVG y png/), docs/marca/banner/ y docs/marca/tarjetas/ (PDF y PNG).
+docs/marca/escudo_facultad.png, docs/marca/facultad/ (logos institucionales) y las plantillas de docs/marca/plantillas/.
+Salida: docs/marca/logo/ (SVG y png/), docs/marca/banner/, docs/marca/tarjetas/ y docs/marca/triptico/ (PDF y PNG).
 Requiere Windows (Bahnschrift, Segoe UI, Cascadia Mono) con Microsoft Edge o Google Chrome.
 """
 from __future__ import annotations
@@ -44,6 +44,7 @@ MARCA = RAIZ / "docs" / "marca"
 RUTA_DATOS = MARCA / "datos.json"
 RUTA_LETRAS = MARCA / "letras.json"
 RUTA_ESCUDO = MARCA / "escudo_facultad.png"
+RUTA_LOGO_IICCT = MARCA / "facultad" / "iicct_investigacion_completo.jpeg"
 RUTA_BENCHMARK = RAIZ / "docs" / "benchmark.csv"
 NAVEGADORES = (
     Path(r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"),
@@ -142,6 +143,8 @@ class Integrante(Modelo):
     correo: str | None = None
     telefono: str | None = None
     github: str | None = None
+    semestre: str | None = None
+    registro: str | None = Field(None, pattern=r"^\d{9}$")
 
     @property
     def apellido_archivo(self) -> str:
@@ -150,7 +153,8 @@ class Integrante(Modelo):
 
     @property
     def contactos(self) -> list[str]:
-        datos = [self.telefono, self.correo, self.github, f"ORCID {self.orcid}" if self.orcid else None]
+        datos = [self.telefono, self.correo, self.github, f"Reg. {self.registro}" if self.registro else None,
+                 f"ORCID {self.orcid}" if self.orcid else None]
         return [d for d in datos if d]
 
 
@@ -372,6 +376,7 @@ class Generador:
         self.nav = navegador
         self.env = Environment(loader=FileSystemLoader(MARCA / "plantillas"),
                                autoescape=select_autoescape(enabled_extensions=("j2",)))
+        self.env.globals.update(escudo_url=RUTA_ESCUDO.as_uri(), iicct_url=RUTA_LOGO_IICCT.as_uri())
         fuentes = Path(os.environ["WINDIR"]) / "Fonts"
         self.fuente_senal = (fuentes / "bahnschrift.ttf").as_uri()
 
@@ -496,6 +501,41 @@ class Generador:
                  caras=caras, fondo=MARCO)
         print("  vista_conjunto.png")
 
+    def triptico(self) -> None:
+        carpeta = MARCA / "triptico"
+        p = self.p
+        enlace = p.enlace
+        u = 78 / ANCHO_CASA
+        a_ms, d_ms = medianas_benchmark()
+        integrantes = [{"nombre": f"{i.nombres} {i.apellidos}", "anomalia": self.datos.anomalias[i.anomalia].nombre,
+                        "contactos": [c for c in (i.telefono, i.correo, i.github) if c], "mini": self.isotipo_encendido(i.anomalia)}
+                       for i in self.datos.integrantes]
+        anomalias = [{"bit": BIT_POR_TIPO[t], "binario": f"0b{MASCARA_POR_TIPO[t]:04b}", "nombre": self.datos.anomalias[t].nombre,
+                      "detalle": self.datos.anomalias[t].detalle, "como": COMO_DETECTA[t], "mini": self.isotipo_encendido(t)} for t in TIPOS]
+        contexto = {
+            "p": p, "integrantes": integrantes, "anomalias": anomalias, "semestre": self.datos.integrantes[0].semestre,
+            "casa": self.contexto_casa_banner(u, 3, 0, 8, 0.2), "letras": self.letras_para_banner(),
+            "titulo_pasos": TITULO_PASOS, "pasos": PASOS_TRIPTICO, "tecnologias": TECNOLOGIAS,
+            "veces": f"{a_ms / d_ms:.0f}", "a_ms": coma_decimal(a_ms), "d_ms": coma_decimal(d_ms),
+            "qr": svg_qr(enlace) if enlace else None, "enlace_lineas": lineas_enlace(enlace) if enlace else [],
+            "margen_impresion": MARGEN_IMPRESION,
+        }
+        y0 = 11.5
+        pliegues = {nombre: list(itertools.accumulate(anchos[:-1])) for nombre, anchos in ANCHOS_TRIPTICO.items()}
+        caras_pdf = [{"nombre": nombre, "anchos": anchos,
+                      "marcas": marcas(pliegues[nombre], [], (0, y0, 0, TRIPTICO_ALTO - y0), 3, 2.5)}
+                     for nombre, anchos in ANCHOS_TRIPTICO.items()]
+        self.pdf("triptico.html.j2", TRIPTICO_ANCHO, TRIPTICO_ALTO, carpeta / "triptico_HomeGuard_AI.pdf", n_paginas=2,
+                 caras=caras_pdf, **contexto)
+        print("  triptico_HomeGuard_AI.pdf")
+        for cara in caras_pdf:
+            destino = carpeta / f"triptico_{cara['nombre']}.png"
+            self.png("triptico.html.j2", TRIPTICO_ANCHO, TRIPTICO_ALTO, 3300, destino, caras=[cara | {"marcas": None}], **contexto)
+            print(f"  {destino.name}")
+
+    def isotipo_encendido(self, tipo: str) -> Markup:
+        return Markup(construir_logo("isotipo", "color", self.letras, MASCARA_POR_TIPO[tipo]).svg())
+
     def contexto_casa_banner(self, u: float, extra_base: float, y_casa: float, tinta_cifra: float, sangria_texto: float) -> dict[str, object]:
         colores = COLORES["color"]
         barras = [{"bit": BIT_POR_TIPO[t], "encendida": esta_activo(ESTADO_LOGO, t),
@@ -514,8 +554,8 @@ class Generador:
         p = self.p
         u = 680 / ANCHO_CASA
         contexto = self.contexto_casa_banner(u, 0, 490, 108, 1.2) | {
-            "m": 60, "letras": self.letras_para_banner(), "escudo_url": RUTA_ESCUDO.as_uri(),
-            "y_letras": 230, "y_lema": 338, "y_titulo": 1180, "y_pasos": 1262, "y_frase": 1440, "y_final": 1617,
+            "m": 60, "letras": self.letras_para_banner(),
+            "y_letras": 230, "y_lema": 338, "y_titulo": 1180, "y_pasos": 1262, "y_frase": 1410, "y_final": 1555,
             "tam_frase": 24, "titulo_pasos": TITULO_PASOS, "pasos": PASOS, "frase": frase_benchmark(), "integrantes": [f"{i.nombres} {i.apellidos}" for i in self.datos.integrantes],
             "qr": svg_qr(p.enlace) if p.enlace else None,
         }
@@ -542,6 +582,35 @@ PASOS = [
 ]
 
 
+COMO_DETECTA = {
+    "puerta": "La puerta cambia respecto a la foto de «cerrada» durante 2 segundos.",
+    "caida": "La pose muestra el cuerpo horizontal tras un desplome brusco, y la persona se queda quieta.",
+    "fuego": "Un filtro de color naranja en movimiento avisa y un modelo de IA lo confirma.",
+    "intrusion": "El rostro se compara con el de los residentes registrados.",
+}
+PASOS_TRIPTICO = [
+    {"titulo": "Cámaras", "texto": "De una a tres: la webcam de la laptop y celulares por Wi-Fi. Cada cámara entrega su último cuadro."},
+    {"titulo": "Análisis", "texto": "La laptop prepara la imagen con operaciones de bits y aplica los detectores de rostros, fuego, caídas y puerta."},
+    {"titulo": "Confirmación", "texto": "Un motor de reglas confirma la alarma solo si varios cuadros coinciden, y deja pasar un tiempo entre una alarma y la siguiente."},
+    {"titulo": "Alarma", "texto": "Al confirmarse, sale por tres caminos:", "salidas": [
+        {"titulo": "Panel", "texto": "suena la sirena en un celular o tablet de la misma red. El dueño puede silenciarla."},
+        {"titulo": "Telegram", "texto": "llega una foto del momento."},
+        {"titulo": "Registro", "texto": "queda guardada en SQLite con sus tiempos de respuesta."},
+    ]},
+]
+TECNOLOGIAS = ["Python", "OpenCV", "NumPy", "YOLOv8", "YuNet + SFace", "FastAPI", "WebSocket", "SQLite", "Telegram Bot API"]
+
+# Tríptico en C sobre carta horizontal: el panel de la solapa (el que se pliega primero) es más angosto para
+# que no choque con el panel central al cerrar
+TRIPTICO_ANCHO, TRIPTICO_ALTO = HOJA_CARTA[1], HOJA_CARTA[0]
+RETRANQUE_SOLAPA = 10
+MARGEN_IMPRESION = 5
+ANCHO_PANEL = (TRIPTICO_ANCHO + RETRANQUE_SOLAPA) / 3
+ANCHO_SOLAPA = ANCHO_PANEL - RETRANQUE_SOLAPA
+# El exterior es el interior espejado: de izquierda a derecha, portada, contraportada y solapa
+ANCHOS_TRIPTICO = {"exterior": [ANCHO_PANEL, ANCHO_PANEL, ANCHO_SOLAPA], "interior": [ANCHO_SOLAPA, ANCHO_PANEL, ANCHO_PANEL]}
+
+
 def cifra(digito: str, tinta_mm: float, sangria_texto_mm: float) -> dict[str, object]:
     """Cuerpo y desplazamientos para que la cifra tenga `tinta_mm` de ancho (la medida del 0), una caja de su
     altura real y su borde izquierdo visible donde empieza la tinta del texto de abajo (`sangria_texto_mm`
@@ -555,11 +624,16 @@ def coma_decimal(valor: float) -> str:
     return f"{valor:.1f}".replace(".", ",")
 
 
-def frase_benchmark() -> str:
-    """Variantes D (bits con ROI) y A (bucle Python) de docs/benchmark.csv, con coma decimal."""
+def medianas_benchmark() -> tuple[float, float]:
+    """Medianas en ms de las variantes A (bucle Python) y D (bits con ROI) de docs/benchmark.csv."""
     with RUTA_BENCHMARK.open(encoding="utf-8") as f:
         ms = {fila["variante"]: float(fila["ms_mediana"]) for fila in csv.DictReader(f)}
-    a, d = ms["A"], ms["D"]
+    return ms["A"], ms["D"]
+
+
+def frase_benchmark() -> str:
+    """Variantes D (bits con ROI) y A (bucle Python) de docs/benchmark.csv, con coma decimal."""
+    a, d = medianas_benchmark()
     return (f"El primer filtro de fuego, hecho con operaciones de bits, revisa cada frame en {coma_decimal(d)} ms. "
             f"Recorrer los píxeles uno por uno en Python tarda {coma_decimal(a)} ms: {a / d:.0f} veces más.")
 
@@ -587,15 +661,16 @@ def marcas(xs: list[float], ys: list[float], caja: tuple[float, float, float, fl
 
 def main() -> None:
     consola_utf8()
-    ap = argparse.ArgumentParser(description="Genera logo, banners y tarjetas de HomeGuard AI en docs/marca/")
-    ap.add_argument("--solo", choices=["logo", "banner", "tarjetas"], help="regenera solo esa parte")
+    ap = argparse.ArgumentParser(description="Genera logo, banners, tarjetas y tríptico de HomeGuard AI en docs/marca/")
+    ap.add_argument("--solo", choices=["logo", "banner", "tarjetas", "triptico"], help="regenera solo esa parte")
     args = ap.parse_args()
 
     datos = Datos.model_validate_json(RUTA_DATOS.read_text(encoding="utf-8"))
     letras = Letras.model_validate_json(RUTA_LETRAS.read_text(encoding="utf-8"))
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         generador = Generador(datos, letras, Navegador(Path(tmp)))
-        partes = {"logo": generador.logo, "banner": generador.banner, "tarjetas": generador.tarjetas}
+        partes = {"logo": generador.logo, "banner": generador.banner, "tarjetas": generador.tarjetas,
+                  "triptico": generador.triptico}
         for nombre, generar in partes.items():
             if args.solo in (None, nombre):
                 print(f"{nombre}:")

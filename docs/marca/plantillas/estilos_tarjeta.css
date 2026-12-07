@@ -6,6 +6,8 @@
   display: flex; flex-direction: column }
 .frente .persona { margin-top: 5mm }
 .frente .pie { margin-top: auto }
+.frente .logos-facultad { margin-top: 3.5mm; height: 9mm; display: flex; justify-content: space-between; align-items: center }
+.frente .logos-facultad img { height: 100% }
 .frente .nombre { font-family: var(--f-senal); font-size: 14.5pt; font-stretch: 87.5%; line-height: 1.1 }
 .frente .nombres { font-weight: 700 }
 .frente .apellidos { font-weight: 400 }

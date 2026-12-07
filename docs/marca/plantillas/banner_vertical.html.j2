@@ -1,8 +1,7 @@
 {% extends "base.html.j2" %}
 {% macro col(i) %}{{ m + 4 * i * u }}{% endmacro %}
 {% block estilos %}
-.escudo { left: {{ m }}mm; top: {{ m }}mm; height: 110mm }
-.institucion { left: {{ col(1) }}mm; top: {{ m }}mm; width: {{ 11 * u }}mm; height: 110mm; display: flex; flex-direction: column; justify-content: center }
+.institucion { left: {{ m }}mm; top: {{ m }}mm; width: {{ 15 * u }}mm; height: 110mm; display: flex; flex-direction: column; justify-content: center }
 .universidad { font-family: var(--f-senal); font-weight: 600; font-size: 25mm; line-height: 1.1 }
 .subtitulos { font-size: 15mm; line-height: 1.2; color: var(--tinta-suave); margin-top: 2mm }
 .lema { font-family: var(--f-senal); font-weight: 300; font-size: 40mm; line-height: 1 }
@@ -23,14 +22,16 @@
 .dato { font-size: 13mm; line-height: 1.3 }
 .balance { text-wrap: balance }
 .codigo-etiqueta { font-size: 13mm; font-weight: 600; line-height: 1.2; margin-top: 8mm }
-.banda { left: 0; width: 800mm; top: 1870mm; height: 130mm; background: var(--marco) }
-.lugar { left: {{ m }}mm; top: 1895mm; font-size: 24mm; color: var(--esmalte); white-space: nowrap }
+.franja-facultad { left: 0; width: 800mm; top: 1750mm; height: 150mm; background: var(--esmalte-claro) }
+.logo-iicct { left: {{ m }}mm; top: 1770mm; height: 110mm }
+.logo-escudo { right: {{ m }}mm; top: 1770mm; height: 110mm }
+.banda { left: 0; width: 800mm; top: 1900mm; height: 100mm; background: var(--marco) }
+.lugar { left: {{ m }}mm; top: 1934mm; font-size: 24mm; color: var(--esmalte); white-space: nowrap }
 {% endblock %}
 {% block cuerpo %}
-<img class="abs escudo" src="{{ escudo_url }}" alt="">
 <div class="abs institucion">
-  <span class="linea universidad" data-max-mm="{{ 11 * u }}">{{ p.universidad }}</span>
-  <div class="subtitulos" data-max-mm="{{ 11 * u }}">
+  <span class="linea universidad" data-max-mm="{{ 15 * u }}">{{ p.universidad }}</span>
+  <div class="subtitulos" data-max-mm="{{ 15 * u }}">
     <span class="linea">{{ p.facultad }}</span>
     <span class="linea">{{ p.carrera }}</span>
   </div>
@@ -75,6 +76,9 @@
 </div>
 {% endif %}
 
+<div class="abs franja-facultad"></div>
+<img class="abs sobre-esmalte logo-iicct" src="{{ iicct_url }}" alt="Investigación FICCT">
+<img class="abs logo-escudo" src="{{ escudo_url }}" alt="Escudo FICCT">
 <div class="abs banda"></div>
 <div class="abs lugar">{{ p.lugar }}</div>
 {% endblock %}

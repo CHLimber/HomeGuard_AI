@@ -10,7 +10,7 @@ Sos el desarrollador principal de **HomeGuard AI**. Tu trabajo es construir todo
 
 ## 1. Contexto académico (importa para cómo escribís el código)
 
-- Proyecto grupal de Ingeniería en Sistemas de Información, UAGRM (Santa Cruz, Bolivia). Grupo 53. Materia: **Programación Ensamblador**. Docente: Valentin Victor Flores Guzman. 4 integrantes: Azurduy Chaulla Álvaro, Chambi Tonconi Nilser Limber, Lupa Cuellar Alex Yahir, Vargas Condori Aide Yhosselin.
+- Proyecto grupal de Ingeniería en Sistemas, UAGRM (Santa Cruz, Bolivia). Grupo 13. Materia: **Programación Ensamblador**. Docente: Valentin Victor Flores Guzman. 4 integrantes: Azurduy Chaulla Álvaro, Chambi Tonconi Nilser Limber, Lupa Cuellar Alex Yahir, Vargas Condori Aide Yhosselin.
 - Se presenta en una **feria** universitaria. Área: Desarrollo de Software. Categoría: Avanzado. Fecha de la feria: por confirmar (planificar con 8 semanas).
 - Como la materia es Ensamblador, el **uso de operaciones de bits y desplazamientos es un requisito del docente y es lo que más se evalúa**. Tiene que verse en el código, estar explicado didácticamente y estar medido con un benchmark. Hay una fase opcional en C con SIMD (sección 5.6) que conecta directo con la materia.
 - Ya existe un **informe en Word** (45 págs., APA 7) con fórmulas, parámetros y anexos. El código tiene que coincidir con lo que dice el informe (sección 15). No cambies fórmulas, nombres de bits ni umbrales por defecto sin anotarlo en `docs/DECISIONES.md` y avisar en el resumen final.

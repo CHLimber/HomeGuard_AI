@@ -1,6 +1,6 @@
 # HomeGuard AI
 
-Sistema de seguridad residencial **100 % software** (proyecto de feria, Ingeniería en Sistemas de Información,
+Sistema de seguridad residencial **100 % software** (proyecto de feria, Ingeniería en Sistemas,
 UAGRM). Una laptop con Python recibe video de 1 a 3 cámaras (la webcam y celulares con IP Webcam o DroidCam) y
 detecta en tiempo real 4 anomalías:
 
