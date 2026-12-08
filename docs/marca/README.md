@@ -57,14 +57,12 @@ Cifras del tríptico y su fuente (no hay medición hecha en la feria):
 
 1. Editar `datos.json` (nombres, semestre, registro, correo, teléfono, rol, github, orcid de cada integrante; los
    campos opcionales pueden ir en `null` y la tarjeta solo muestra los que existan; `registro` son 9 dígitos y el
-   grupo es `proyecto.grupo`, hoy "Grupo 13").
+   número de proyecto es `proyecto.grupo`, hoy "Proyecto 55").
 2. Poner `"enlace": null` quita el código QR de todas las piezas.
 3. Regenerar con el comando de arriba.
 
 Cada integrante tiene una barra de la casa (y por eso un bit): se asignó por orden alfabético, no por rol.
-**Pendiente:** completar el ORCID de Álvaro Azurduy (`orcid` en `datos.json`, hoy `null`). En el informe aparece con 12 dígitos
-y deben ser 16 (`0000-0000-0000-000X`); mientras tanto su tarjeta sale sin esa línea. Las cuatro
-anomalías deben repartirse sin repetir. La frase de velocidad del banner sale de `docs/benchmark.csv`
+Las cuatro anomalías deben repartirse sin repetir. La frase de velocidad del banner sale de `docs/benchmark.csv`
 (variantes D y A): al volver a medir el benchmark conviene regenerar el banner.
 
 ## La idea del logo
